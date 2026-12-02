@@ -8,6 +8,7 @@ const reviewed = new Set([
   'GHSA-w3rx-r6r6-pgpr', // image-size ICNS parser loop (Metro)
   'GHSA-5p2g-fcmc-qvqq', // image-size JXL/HEIF parser loop (Metro)
   'GHSA-w5hq-g745-h8pq', // uuid v3/v5/v6 buffers (Expo config plugins, xcode)
+  'GHSA-mrhx-c7xc-m3w5', // zod memory exhaustion on oversized collections (Expo CLI)
 ]);
 
 let raw;
