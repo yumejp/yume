@@ -59,8 +59,11 @@ func TestDueCountsAgree(t *testing.T) {
 	}
 	check("normal", 3)
 
-	// Vacation started two days ago: 昨日 came due during it and waits.
-	if _, _, err := s.setVacationAt(true, now.Add(-48*time.Hour).Unix()); err != nil {
+	// Vacation started three days ago: 昨日 came due during it and waits.
+	// Three days, not two: the clock stops at the end of the study day the
+	// vacation started in, which can be up to 24 hours after the start, and
+	// 昨日 (due 30 hours ago) must fall after that at any time of day.
+	if _, _, err := s.setVacationAt(true, now.Add(-72*time.Hour).Unix()); err != nil {
 		t.Fatal(err)
 	}
 	check("on vacation", 1)
