@@ -1,5 +1,11 @@
 // Disposable integration test: real entrypoint, downloads, HTTP API and restore.
 // Run after docker build -t yume-ci .; never points at an existing installation.
+//
+// YUME_SMOKE_DICT_DIR, when set, names a folder holding JMdict_e.gz,
+// examples.utf.gz and kanjidic2.xml.gz. They are copied into the fresh volume
+// so the first start does not depend on reaching www.edrdg.org (CI sets it;
+// see .github/workflows/checks.yml). Without it the entrypoint downloads the
+// files, as on a real first start.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -44,6 +50,14 @@ function start(name, volume) {
     ...['CHOWN', 'DAC_OVERRIDE', 'SETGID', 'SETUID'].flatMap(cap => ['--cap-add', cap]),
     '--security-opt', 'no-new-privileges:true', 'yume-ci');
 }
+// Copies the dictionary files into a new volume, as root: the entrypoint then
+// gives them to the server user like any other root-owned file it finds.
+function seedDictionaries(volume) {
+  const dir = process.env.YUME_SMOKE_DICT_DIR;
+  if (!dir) return;
+  docker('run', '--rm', '-v', `${volume}:/data`, '-v', `${dir}:/seed:ro`,
+    '--entrypoint', 'sh', 'yume-ci', '-c', 'cp /seed/*.gz /data/');
+}
 // Everything in /data belongs to the unprivileged server user.
 function assertOwnedByServer(name) {
   assert.equal(docker('exec', name, 'sh', '-c', 'find /data ! -user 10001 | head -n 1'), '', '/data is owned by uid 10001');
@@ -55,6 +69,7 @@ try {
     'open mode refuses a network bind without the opt-in',
   );
   docker('volume', 'create', originalVolume);
+  seedDictionaries(originalVolume);
   start(source, originalVolume);
   await ready(source);
   assert.match(await (await fetch(base)).text(), /<html/i);

@@ -76,7 +76,48 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: mobile/package-lock.json
+      # The container tests below each start from an empty volume, where the
+      # entrypoint downloads the dictionary files from EDRDG. Its server is
+      # sometimes unreachable from GitHub's runners, which failed runs that
+      # had nothing wrong with them. So the files are fetched here, kept for
+      # a week, and handed to the tests; if a refresh fails, last week's
+      # copy is used. The download code itself is covered by the server's
+      # unit tests (server/internal/setup).
+      - id: dict
+        run: echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+      - id: dict-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/yume-dict
+          key: edrdg-dict-${{ steps.dict.outputs.week }}
+          restore-keys: edrdg-dict-
+      - name: Dictionary files for the container tests
+        if: steps.dict-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -uo pipefail
+          dir="$RUNNER_TEMP/yume-dict"
+          mkdir -p "$dir"
+          fetch() {
+            local name=$1 url=$2 part="$dir/$1.part"
+            if curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 --connect-timeout 20 --max-time 300 -o "$part" "$url" && gzip -t "$part"; then
+              mv "$part" "$dir/$name"
+            elif [[ -s "$dir/$name" ]]; then
+              rm -f "$part"
+              echo "::warning::Could not refresh $name from EDRDG; using the cached copy."
+            else
+              rm -f "$part"
+              echo "::error::Could not download $name from EDRDG and there is no cached copy."
+              return 1
+            fi
+          }
+          fetch JMdict_e.gz https://www.edrdg.org/pub/Nihongo/JMdict_e.gz || exit 1
+          fetch examples.utf.gz https://www.edrdg.org/pub/Nihongo/examples.utf.gz || exit 1
+          fetch kanjidic2.xml.gz https://www.edrdg.org/kanjidic/kanjidic2.xml.gz || exit 1
+          ls -l "$dir"
       - run: node scripts/docker-smoke.mjs
+        env:
+          YUME_SMOKE_DICT_DIR: ${{ runner.temp }}/yume-dict
       # The fixture journey above proves the app; this proves the app the
       # image serves works against the server inside it.
       - run: npm ci && npx playwright install --with-deps chromium
@@ -87,8 +128,13 @@ jobs:
         run: |
           set -euo pipefail
           # The container binds 0.0.0.0, so open mode needs the opt-in compose gives it.
-          docker run -d --name yume-journey -p 127.0.0.1:17654:7654 -e YUME_ALLOW_OPEN_NETWORK=1 yume-ci
-          trap 'docker rm -f yume-journey >/dev/null 2>&1 || true' EXIT
+          # Start from a volume that already holds the cached dictionary files.
+          docker volume create yume-journey-data >/dev/null
+          docker run --rm -v yume-journey-data:/data -v "$RUNNER_TEMP/yume-dict:/seed:ro" \
+            --entrypoint sh yume-ci -c 'cp /seed/*.gz /data/'
+          docker run -d --name yume-journey -p 127.0.0.1:17654:7654 -e YUME_ALLOW_OPEN_NETWORK=1 \
+            -v yume-journey-data:/data yume-ci
+          trap 'docker rm -f yume-journey >/dev/null 2>&1 || true; docker volume rm yume-journey-data >/dev/null 2>&1 || true' EXIT
           for _ in $(seq 180); do
             curl -fsS http://127.0.0.1:17654/health >/dev/null 2>&1 && break
             sleep 1

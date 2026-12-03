@@ -10,7 +10,10 @@
   dictionary download, card creation, rating, restart, a volume written by
   the older root-running image, and restored image/audio bytes. Run it
   locally with `docker build -t yume-ci .` followed by
-  `node scripts/docker-smoke.mjs`.
+  `node scripts/docker-smoke.mjs`. In CI the dictionary files come from a
+  weekly cache instead of a download in each container, because EDRDG's
+  server is sometimes unreachable from GitHub's runners; a local run still
+  downloads them.
 - **Fresh install.** On an empty Docker volume, follow the README: start the
   server, search and save a word, review it, restart, and verify the card
   remains. Then exercise the backup/restore instructions with disposable
