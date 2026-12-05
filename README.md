@@ -42,7 +42,7 @@ Docker Engine with Compose.
 ```sh
 git clone https://github.com/yumejp/yume.git
 cd yume
-git checkout v0.1.0-alpha
+git checkout v0.1.0-alpha.2
 ```
 
 The [releases](https://github.com/yumejp/yume/releases) list the newest tag.
@@ -50,7 +50,7 @@ So that **Settings → About** shows which release you run, create a file named
 `.env` beside `docker-compose.yml`:
 
 ```env
-YUME_VERSION=v0.1.0-alpha
+YUME_VERSION=v0.1.0-alpha.2
 ```
 
 Build and start the server:
@@ -233,11 +233,11 @@ only, and **Download my deck** there saves an Anki `.apkg` copy. To restore,
 see [backup and restore](docs/backup-and-restore.md).
 
 To update, back up first. Then check out the newest release tag (shown here
-as v0.1.0-alpha), set `YUME_VERSION` in `.env` to the same tag, and rebuild:
+as v0.1.0-alpha.2), set `YUME_VERSION` in `.env` to the same tag, and rebuild:
 
 ```sh
 git fetch --tags
-git checkout v0.1.0-alpha
+git checkout v0.1.0-alpha.2
 docker compose up --build -d
 ```
 
@@ -328,8 +328,8 @@ the steps.
 
 ## Run without Docker
 
-Releases after `v0.1.0-alpha` attach a ready-built server, with the app
-inside, for each system. From the
+Every release from `v0.1.0-alpha.2` on attaches a ready-built server, with
+the app inside, for each system. From the
 [releases](https://github.com/yumejp/yume/releases), download the one file
 for yours:
 
@@ -374,12 +374,12 @@ You need [Go 1.26.11+](https://go.dev/dl/) (an older Go 1.21+ downloads
 [Node.js 20+](https://nodejs.org/).
 
 ```sh
-git checkout v0.1.0-alpha
+git checkout v0.1.0-alpha.2
 cd mobile
 npm ci
 npm run export:server
 cd ../server
-go build -ldflags "-X main.Version=0.1.0-alpha" -o yume-server .
+go build -ldflags "-X main.Version=0.1.0-alpha.2" -o yume-server .
 ./yume-server setup
 ./yume-server
 ```

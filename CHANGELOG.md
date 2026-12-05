@@ -3,7 +3,11 @@
 Notable changes per release, newest first. Releases are git tags; see
 [docs/releasing.md](docs/releasing.md) for how they are made.
 
-## Unreleased
+## v0.1.0-alpha.2 (2026-12-05)
+
+### Upgrading
+
+- Nothing to do by hand: no data or schema changes since v0.1.0-alpha.
 
 ### Added
 
@@ -22,6 +26,11 @@ Notable changes per release, newest first. Releases are git tags; see
   search, the previous results are dimmed and the header says "Looking up…"
   while a lookup runs, and the romaji hint reads "Read as ねこ" where it
   said "Searching ねこ".
+
+### Changed
+
+- Dependency updates: Go modules, npm packages, GitHub Actions and the
+  Docker base images, with the third-party notices regenerated to match.
 
 ## v0.1.0-alpha (2026-11-19)
 

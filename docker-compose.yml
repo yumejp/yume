@@ -14,7 +14,7 @@
 #   YUME_BIND=100.101.102.103
 #   YUME_ALLOWED_HOSTS=100.101.102.103,mybox
 #
-# Version: YUME_VERSION names the release, e.g. v0.1.0-alpha. `--build` builds
+# Version: YUME_VERSION names the release, e.g. v0.1.0-alpha.2. `--build` builds
 # the checked-out source and stamps it with YUME_VERSION, plus the commit when
 # YUME_COMMIT is set (`YUME_COMMIT=$(git rev-parse HEAD) docker compose up
 # --build -d`); without --build, Compose uses the published ghcr.io image of
