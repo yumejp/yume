@@ -189,7 +189,7 @@ You need [Node.js 20+](https://nodejs.org/) and `npm ci` in `../mobile` once.
 ```sh
 sh scripts/build-web.sh
 test -f internal/webapp/dist/index.html   # without it the binary serves no app
-LDFLAGS="-s -w -X main.Version=0.1.0-alpha -X main.Commit=$(git rev-parse HEAD)"
+LDFLAGS="-s -w -X main.Version=0.1.0-alpha.2 -X main.Commit=$(git rev-parse HEAD)"
 go build -trimpath -ldflags "$LDFLAGS" -o yume-server .       # macOS / Linux
 go build -trimpath -ldflags "$LDFLAGS" -o yume-server.exe .   # Windows
 ```

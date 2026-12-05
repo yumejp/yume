@@ -106,7 +106,7 @@ give the Pi a DHCP reservation so the IP sticks.
    npm ci
    npm run export:server          # bundles the app into server/internal/webapp/dist
    cd ../server
-   GOOS=linux GOARCH=arm64 go build -ldflags "-X main.Version=0.1.0-alpha" -o yume-server .   # Pi 3/4/5 (64-bit OS)
+   GOOS=linux GOARCH=arm64 go build -ldflags "-X main.Version=0.1.0-alpha.2" -o yume-server .   # Pi 3/4/5 (64-bit OS)
    # GOARCH=arm GOARM=7 for a 32-bit OS
    ```
 

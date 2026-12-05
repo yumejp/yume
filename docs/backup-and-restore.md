@@ -57,7 +57,7 @@ volumes:
 ```
 
 Start the same server version that created the backup: check out its tag
-(`git checkout v0.1.0-alpha`, for example) and set `YUME_VERSION` in `.env` to
+(`git checkout v0.1.0-alpha.2`, for example) and set `YUME_VERSION` in `.env` to
 match, then:
 
 ```sh
