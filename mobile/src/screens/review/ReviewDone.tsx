@@ -2,6 +2,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { Icon } from '../../components/Icon';
 import { MoonMark } from '../../components/MoonMark';
 import { unlockAudio } from '../../lib/cardAudio';
+import { nothingLeftLine } from '../../lib/restLine';
 import { colors, font, spacing } from '../../theme';
 import type { ReviewSession } from '../useReviewSession';
 import { haptic, shared } from './shared';
@@ -56,7 +57,7 @@ export function ReviewDone({
             {live && !hasMore ? (
               <View style={styles.caughtUpRow}>
                 <Icon name="moon-full" size={16} color={colors.textTertiary} />
-                <Text style={styles.ghostLabel}>Nothing left tonight · oyasumi</Text>
+                <Text style={styles.ghostLabel}>{nothingLeftLine()}</Text>
               </View>
             ) : null}
             {shareDone && doneReady ? (

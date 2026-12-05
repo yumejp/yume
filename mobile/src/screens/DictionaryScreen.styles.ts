@@ -71,6 +71,10 @@ export const styles = StyleSheet.create({
     paddingBottom: spacing.lg,
     flexGrow: 1,
   },
+  // The previous query's entries, while the next lookup runs.
+  listStale: {
+    opacity: 0.45,
+  },
   separator: {
     height: spacing.sm,
   },

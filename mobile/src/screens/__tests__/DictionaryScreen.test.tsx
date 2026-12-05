@@ -45,7 +45,7 @@ it('finds English words in the default mode, after any Japanese hits', async () 
   expect(mockClient.searchEnglish).toHaveBeenCalledWith('study');
   expect(view.getByText('English meaning matches')).toBeTruthy();
   // The garbled romaji reading ("sつdy") is never shown.
-  expect(view.queryByText(/Searching/)).toBeNull();
+  expect(view.queryByText(/Read as/)).toBeNull();
 });
 
 it('lists romaji hits first and does not repeat them among meaning matches', async () => {
@@ -57,7 +57,7 @@ it('lists romaji hits first and does not repeat them among meaning matches', asy
   fireEvent.changeText(view.getByLabelText('Search dictionary'), 'made');
   await waitFor(() => expect(view.getByText('作る')).toBeTruthy());
   expect(mockClient.lookup).toHaveBeenCalledWith(['まで']);
-  expect(view.getByText(/Searching/)).toBeTruthy(); // the まで hint
+  expect(view.getByText(/Read as/)).toBeTruthy(); // the まで hint
   expect(view.getAllByText('迄')).toHaveLength(1);
   expect(view.getByText('2 entries')).toBeTruthy();
 });
