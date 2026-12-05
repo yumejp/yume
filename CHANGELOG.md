@@ -12,6 +12,17 @@ Notable changes per release, newest first. Releases are git tags; see
   arm64), plus a `SHA256SUMS` file, so Yume runs without Docker or a
   toolchain. See "Run without Docker" in the README.
 
+### Fixed
+
+- Review no longer says "oyasumi" (good night) during the day: before
+  18:00 the empty start and finished screens say "otsukare".
+- A Library filter with no matches says so, instead of claiming the
+  library is empty.
+- Dictionary: the "is in your library" banner goes away with the next
+  search, the previous results are dimmed and the header says "Looking up…"
+  while a lookup runs, and the romaji hint reads "Read as ねこ" where it
+  said "Searching ねこ".
+
 ## v0.1.0-alpha (2026-11-19)
 
 The first tagged alpha.

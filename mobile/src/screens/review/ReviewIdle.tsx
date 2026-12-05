@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '../../components/Icon';
 import { MoonMark } from '../../components/MoonMark';
 import { unlockAudio } from '../../lib/cardAudio';
+import { nothingDueLine } from '../../lib/restLine';
 import { clearLabel } from '../../data/catchUp';
 import { sinceLabel, useVacation } from '../../data/vacation';
 import { FirstWord } from './FirstWord';
@@ -134,7 +135,7 @@ export function ReviewIdle({
       ) : (
         <View style={[styles.caughtUpRow, live && styles.ctaGrouped]}>
           <Icon name="moon-full" size={16} color={colors.textTertiary} />
-          <Text style={styles.caughtUpText}>Nothing due · oyasumi</Text>
+          <Text style={styles.caughtUpText}>{nothingDueLine()}</Text>
         </View>
       )}
       <View style={styles.bottomSpacer} />

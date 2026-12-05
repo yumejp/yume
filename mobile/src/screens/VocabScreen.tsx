@@ -51,6 +51,8 @@ const BANDS: { key: string; label: string }[] = [
   { key: 'unranked', label: 'Rare' },
 ];
 
+const NO_FILTER_MATCHES = 'No words match this filter. Tap it again to clear it.';
+
 /** Search and status filters applied on the device, for the sample words and
  *  for the words kept while the server is unreachable. The band row is hidden
  *  then, so bands don't filter. */
@@ -348,7 +350,11 @@ export default function VocabScreen() {
         }
         ListEmptyComponent={
           <Text style={styles.empty}>
-            {loading || firstLoad ? 'Loading…' : 'Your library is empty. Add your first word from Dictionary.'}
+            {loading || firstLoad
+              ? 'Loading…'
+              : filter || band
+                ? NO_FILTER_MATCHES
+                : 'Your library is empty. Add your first word from Dictionary.'}
           </Text>
         }
         renderItem={({ item: sec }) => (
@@ -407,9 +413,11 @@ export default function VocabScreen() {
               ? 'Loading…'
               : query
                 ? `No matches for “${query}”`
-                : !live && !sample
-                  ? 'Your words will show here when the server is reachable.'
-                  : 'Your library is empty. Add your first word from Dictionary.'}
+                : filter || band
+                  ? NO_FILTER_MATCHES
+                  : !live && !sample
+                    ? 'Your words will show here when the server is reachable.'
+                    : 'Your library is empty. Add your first word from Dictionary.'}
           </Text>
         }
         renderItem={({ item }) => (

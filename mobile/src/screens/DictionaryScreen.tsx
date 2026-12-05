@@ -193,6 +193,9 @@ export default function DictionaryScreen({ onReview }: { onReview?: () => void }
           setEntries(result.entries);
           setEnglishFrom(result.englishFrom);
           setError(null);
+          // In the same render as the results, so the new entries are never
+          // shown still marked as the previous query's.
+          setLoading(false);
         })
         .catch((err) => {
           if (reqSeq.current !== seq) return;
@@ -267,10 +270,14 @@ export default function DictionaryScreen({ onReview }: { onReview?: () => void }
     }
   };
 
+  // While a lookup runs, the entries on screen belong to the previous query.
+  const stale = loading && entries != null;
   const subtitle = live
-    ? entries
-      ? `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`
-      : 'JMdict'
+    ? loading
+      ? 'Looking up…'
+      : entries
+        ? `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`
+        : 'JMdict'
     : 'Connect to a server to search';
 
   const emptyText = !live
@@ -321,13 +328,13 @@ export default function DictionaryScreen({ onReview }: { onReview?: () => void }
         />
         {searchedKana ? (
           <Text style={styles.kanaHint}>
-            Searching <Text style={styles.kanaHintValue}>{searchedKana}</Text>
+            Read as <Text style={styles.kanaHintValue}>{searchedKana}</Text>
           </Text>
         ) : null}
       </View>
 
       {error && !dictMissing ? <Text style={styles.error}>{error}</Text> : null}
-      {lastSaved && saved[lastSaved.id] != null && onReview ? (
+      {lastSaved && saved[lastSaved.id] != null && onReview && entries?.some((e) => e.id === lastSaved.id) ? (
         <View style={styles.handoff}>
           <Text style={styles.handoffText} accessibilityLiveRegion="polite">{lastSaved.word} is in your library.</Text>
           <Pressable onPress={onReview} style={styles.actionBtn} accessibilityRole="button">
@@ -339,6 +346,7 @@ export default function DictionaryScreen({ onReview }: { onReview?: () => void }
       <FlatList
         data={entries ?? []}
         keyExtractor={(e) => String(e.id)}
+        style={stale ? styles.listStale : undefined}
         contentContainerStyle={styles.list}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         keyboardShouldPersistTaps="handled"
