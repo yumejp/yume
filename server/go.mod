@@ -8,10 +8,10 @@ require (
 	github.com/ikawaha/kagome-dict/uni v1.2.7
 	github.com/ikawaha/kagome/v2 v2.11.1
 	github.com/ikawaha/tinysegmenter.go v0.0.0-20210402111501-e6ebb73eee83
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/modelcontextprotocol/go-sdk v1.9.0
 	github.com/open-spaced-repetition/go-fsrs/v3 v3.3.1
-	golang.org/x/crypto v0.59.0
-	modernc.org/sqlite v1.62.0
+	golang.org/x/crypto v0.60.0
+	modernc.org/sqlite v1.64.0
 )
 
 require (
