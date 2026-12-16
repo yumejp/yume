@@ -12,7 +12,7 @@
 
 # 1. Export the app for the web. The export is the same on every
 # architecture, so it always runs on the build machine's own platform.
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS web
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
 WORKDIR /mobile
 ENV CI=1 EXPO_NO_TELEMETRY=1
 COPY mobile/package.json mobile/package-lock.json ./
@@ -22,7 +22,7 @@ RUN npx expo export --platform web --output-dir /out
 
 # 2. Build the server with the export embedded, cross-compiled for the
 # target platform (pure Go, so no emulation).
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
@@ -43,7 +43,7 @@ RUN version="${VERSION#v}"; \
 # 3. Runtime: the binary, a shell for the entrypoint, and /data for everything
 # else. The server runs as uid 10001; the entrypoint starts as root only to
 # hand /data to that user (see server/docker/entrypoint.sh).
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"
 RUN apk add --no-cache ca-certificates su-exec \
  && addgroup -g 10001 yume && adduser -D -H -u 10001 -G yume yume \
